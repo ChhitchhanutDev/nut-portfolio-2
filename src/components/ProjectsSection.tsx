@@ -17,6 +17,7 @@ const projects = [
     website: "https://mrfixer.chhitchhanut.site/",
     repository:
       "https://github.com/sokkeang168861-debug/VC1_Mr.Fixer.git",
+    image: "/PROJ_06.png",
   },
 
   {
@@ -32,6 +33,7 @@ const projects = [
     tag: "TEAM_SYS",
     website: "https://b8taskmanagement.vercel.app/",
     repository: "https://github.com/Chhitchhanut/B8_task_management.git",
+    image: "/PROJ_05.png",
   },
 
   {
@@ -49,6 +51,7 @@ const projects = [
       "https://create-website-project-by-chhanut.vercel.app/",
     repository:
       "https://github.com/Chhitchhanut/create-website-project.git",
+    image: "/PROJ_04.png",
   },
 
   {
@@ -64,6 +67,7 @@ const projects = [
     tag: "INDIV_ENV",
     repository:
       "https://github.com/Chhitchhanut/internship-management-system-project.git",
+    image: "/PROJ_03.png",
   },
 
   {
@@ -80,6 +84,7 @@ const projects = [
     website: "https://git-html-project.vercel.app/",
     repository:
       "https://github.com/HutSreypov/Git_HTML_Project.git",
+    image: "/PROJ_02.png",
   },
 
   {
@@ -95,6 +100,7 @@ const projects = [
     tag: "TEAM_DESIGN",
     website:
       "https://www.figma.com/design/q015aK8WHMHrq0fw5oz1SJ/C2-Design-Project",
+    image: "/PROJ_01.png",
   },
 ];
 
@@ -117,10 +123,20 @@ const ProjectCard = ({ project, index }: { project: any, index: number, key?: an
       </div>
 
       <div className="aspect-video bg-slate-900 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(circle_at_center,_white_1px,_transparent_1px)] bg-[size:16px_16px]" />
-        <div className="absolute inset-0 flex items-center justify-center">
-          <h3 className="text-white/10 font-bold text-6xl rotate-12 select-none">{project.id}</h3>
-        </div>
+        {project.image ? (
+          <img 
+            src={project.image} 
+            alt={project.title}
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          <>
+            <div className="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(circle_at_center,_white_1px,_transparent_1px)] bg-[size:16px_16px]" />
+            <div className="absolute inset-0 flex items-center justify-center">
+              <h3 className="text-white/10 font-bold text-6xl rotate-12 select-none">{project.id}</h3>
+            </div>
+          </>
+        )}
       </div>
 
       <div className="p-8 flex-1 flex flex-col">
